@@ -1,0 +1,3289 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BÜYÜKKARCI • Ciro Takip Sistemi</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        /* LOGIN STYLES (Aynı) */
+        .login-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #0a2540 0%, #1e293b 100%);
+            padding: 20px;
+        }
+
+        .login-box {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            width: 100%;
+            max-width: 450px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+        }
+
+        .login-logo {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .login-logo .logo-icon {
+            width: 70px;
+            height: 70px;
+            background: linear-gradient(135deg, #00d4aa 0%, #0077cc 100%);
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+            color: white;
+            margin: 0 auto 20px;
+            box-shadow: 0 10px 30px rgba(0, 212, 170, 0.4);
+        }
+
+        .login-logo h1 {
+            font-family: 'Space Grotesk', sans-serif;
+            color: #0a2540;
+            font-size: 28px;
+            margin-bottom: 5px;
+        }
+
+        .login-logo p {
+            color: #64748b;
+            font-size: 14px;
+        }
+
+        .login-form .form-group {
+            margin-bottom: 20px;
+        }
+
+        .login-form label {
+            display: block;
+            color: #334155;
+            font-weight: 600;
+            margin-bottom: 8px;
+            font-size: 14px;
+        }
+
+        .login-form input,
+        .login-form select {
+            width: 100%;
+            padding: 14px 16px;
+            border: 2px solid #e2e8f0;
+            border-radius: 10px;
+            font-size: 16px;
+            transition: all 0.3s;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+
+        .login-form input:focus,
+        .login-form select:focus {
+            outline: none;
+            border-color: #00d4aa;
+            box-shadow: 0 0 0 3px rgba(0, 212, 170, 0.1);
+        }
+
+        .login-btn {
+            width: 100%;
+            padding: 16px;
+            background: linear-gradient(135deg, #00d4aa 0%, #0077cc 100%);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            margin-top: 10px;
+        }
+
+        .login-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(0, 212, 170, 0.3);
+        }
+
+        .login-error {
+            color: #ef4444;
+            font-size: 14px;
+            text-align: center;
+            margin-top: 15px;
+            padding: 10px;
+            background: #fee2e2;
+            border-radius: 8px;
+            display: none;
+        }
+
+        /* PANEL STYLES - GÜNCELLENDİ */
+        .panel-container {
+            display: none;
+        }
+
+        :root {
+            --primary: #0a2540;
+            --primary-light: #2d3748;
+            --secondary: #0077cc;
+            --accent: #00d4aa;
+            --success: #10b981;
+            --warning: #f59e0b;
+            --danger: #ef4444;
+            --white: #ffffff;
+            --gray-50: #f8fafc;
+            --gray-100: #f1f5f9;
+            --gray-200: #e2e8f0;
+            --gray-300: #cbd5e1;
+            --gray-400: #94a3b8;
+            --gray-500: #64748b;
+            --gray-600: #475569;
+            --gray-700: #334155;
+            --gray-800: #1e293b;
+            --gray-900: #0f172a;
+            --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.03);
+            --shadow: 0 4px 20px -2px rgba(0, 0, 0, 0.05);
+            --shadow-md: 0 10px 30px -3px rgba(0, 0, 0, 0.07);
+            --shadow-lg: 0 25px 60px -12px rgba(0, 0, 0, 0.1);
+            --shadow-xl: 0 40px 80px -20px rgba(0, 0, 0, 0.15);
+            --radius-sm: 6px;
+            --radius: 10px;
+            --radius-md: 14px;
+            --radius-lg: 20px;
+            --radius-xl: 28px;
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            
+            /* Kategori renkleri */
+            --maintenance: #3b82f6;
+            --engine: #ef4444;
+            --transmission: #8b5cf6;
+            --campaign: #f59e0b;
+            --additional: #10b981;
+            --other: #64748b;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        body {
+            font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
+            color: var(--gray-800);
+            font-weight: 400;
+            line-height: 1.6;
+            font-size: 15px;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+        
+        /* APP LAYOUT */
+        .app-container {
+            display: grid;
+            grid-template-columns: 280px 1fr;
+            min-height: 100vh;
+            background: var(--white);
+            box-shadow: var(--shadow-lg);
+            max-width: 1920px;
+            margin: 0 auto;
+        }
+        
+        /* YENİ SIDEBAR */
+        .sidebar {
+            background: linear-gradient(165deg, var(--primary) 0%, var(--gray-900) 100%);
+            color: var(--white);
+            padding: 2.5rem 2rem;
+            position: relative;
+            overflow: hidden;
+            overflow-y: auto;
+        }
+        
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            padding-bottom: 1.5rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+        }
+        
+        .logo-icon {
+            width: 48px;
+            height: 48px;
+            background: linear-gradient(135deg, var(--accent) 0%, var(--secondary) 100%);
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            box-shadow: 0 8px 20px rgba(0, 212, 170, 0.3);
+        }
+        
+        .logo-text h1 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 1.5rem;
+            font-weight: 600;
+            letter-spacing: -0.5px;
+            background: linear-gradient(135deg, #fff 0%, rgba(255,255,255,0.9) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        .logo-text p {
+            font-size: 0.75rem;
+            color: rgba(255, 255, 255, 0.6);
+            margin-top: 0.25rem;
+            letter-spacing: 0.5px;
+        }
+        
+        /* YENİ MENÜ SİSTEMİ */
+        .nav-section {
+            margin-bottom: 1.5rem;
+        }
+        
+        .section-title {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: rgba(255, 255, 255, 0.4);
+            margin-bottom: 0.75rem;
+            font-weight: 600;
+            padding-left: 1rem;
+        }
+        
+        .nav-menu {
+            display: flex;
+            flex-direction: column;
+            gap: 0.25rem;
+        }
+        
+        .nav-item {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 0.75rem 1rem;
+            border-radius: var(--radius);
+            color: rgba(255, 255, 255, 0.8);
+            text-decoration: none;
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+            cursor: pointer;
+        }
+        
+        .nav-item::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            height: 100%;
+            width: 3px;
+            background: var(--accent);
+            transform: translateX(-100%);
+            transition: var(--transition);
+        }
+        
+        .nav-item:hover {
+            background: rgba(255, 255, 255, 0.05);
+            color: var(--white);
+            padding-left: 1.25rem;
+        }
+        
+        .nav-item:hover::before {
+            transform: translateX(0);
+        }
+        
+        .nav-item.active {
+            background: rgba(255, 255, 255, 0.1);
+            color: var(--white);
+            padding-left: 1.25rem;
+        }
+        
+        .nav-item.active::before {
+            transform: translateX(0);
+        }
+        
+        .nav-icon {
+            font-size: 1rem;
+            width: 20px;
+            opacity: 0.8;
+        }
+        
+        .nav-text {
+            font-weight: 500;
+            font-size: 0.9rem;
+            flex-grow: 1;
+        }
+        
+        .nav-badge {
+            background: var(--accent);
+            color: var(--primary);
+            font-size: 0.65rem;
+            font-weight: 700;
+            padding: 0.15rem 0.5rem;
+            border-radius: 20px;
+            min-width: 20px;
+            text-align: center;
+        }
+        
+        /* Kategori renkleri */
+        .nav-item[data-category="maintenance"] .nav-icon { color: var(--maintenance); }
+        .nav-item[data-category="engine"] .nav-icon { color: var(--engine); }
+        .nav-item[data-category="transmission"] .nav-icon { color: var(--transmission); }
+        .nav-item[data-category="campaign"] .nav-icon { color: var(--campaign); }
+        .nav-item[data-category="additional"] .nav-icon { color: var(--additional); }
+        .nav-item[data-category="other"] .nav-icon { color: var(--other); }
+        
+        /* AY GÖSTERGESİ */
+        .month-indicator {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: var(--radius);
+            padding: 1rem;
+            margin-top: 2rem;
+            text-align: center;
+        }
+        
+        .current-month {
+            font-size: 0.9rem;
+            color: rgba(255, 255, 255, 0.8);
+            margin-bottom: 0.5rem;
+        }
+        
+        .month-total {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--accent);
+        }
+        
+        /* MAIN CONTENT */
+        .main-content {
+            padding: 0;
+            background: var(--white);
+            overflow-y: auto;
+        }
+        
+        /* HEADER */
+        .luxury-header {
+            background: var(--white);
+            padding: 1.5rem 2.5rem;
+            border-bottom: 1px solid var(--gray-100);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            backdrop-filter: blur(10px);
+        }
+        
+        .header-left h1 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 1.8rem;
+            font-weight: 600;
+            color: var(--primary);
+            letter-spacing: -0.5px;
+            margin-bottom: 0.5rem;
+        }
+        
+        .header-left p {
+            color: var(--gray-500);
+            font-size: 0.9rem;
+        }
+        
+        /* USER INFO */
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-top: 10px;
+            padding: 0.5rem 1rem;
+            background: var(--gray-50);
+            border-radius: var(--radius);
+            border: 1px solid var(--gray-200);
+            font-size: 0.875rem;
+        }
+        
+        .user-info i {
+            color: var(--accent);
+        }
+        
+        .user-branch {
+            font-weight: 600;
+            color: var(--primary);
+        }
+        
+        .user-role {
+            color: var(--gray-600);
+        }
+        
+        /* FİLTRE ALANI */
+        .filter-section {
+            padding: 1.5rem 2.5rem;
+            background: var(--gray-50);
+            border-bottom: 1px solid var(--gray-200);
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        
+        .filter-group {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .filter-label {
+            font-weight: 600;
+            color: var(--gray-700);
+            font-size: 0.875rem;
+        }
+        
+        .date-input {
+            padding: 0.75rem 1rem;
+            border: 1px solid var(--gray-300);
+            border-radius: var(--radius);
+            font-size: 0.9rem;
+            background: white;
+        }
+        
+        .filter-btn {
+            padding: 0.75rem 1.5rem;
+            background: var(--secondary);
+            color: white;
+            border: none;
+            border-radius: var(--radius);
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        
+        .filter-btn:hover {
+            background: #0066cc;
+            transform: translateY(-1px);
+        }
+        
+        /* DASHBOARD SAYFASI */
+        .dashboard-section {
+            padding: 2.5rem;
+        }
+        
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+        }
+        
+        .section-title-main {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 1.75rem;
+            font-weight: 600;
+            color: var(--primary);
+        }
+        
+        .section-subtitle {
+            color: var(--gray-500);
+            margin-top: 0.5rem;
+            font-size: 0.95rem;
+        }
+        
+        /* TOPLAM CİRO GÖSTERGESİ */
+        .total-revenue-card {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--gray-900) 100%);
+            color: white;
+            border-radius: var(--radius-lg);
+            padding: 2.5rem;
+            margin-bottom: 2rem;
+            box-shadow: var(--shadow-lg);
+        }
+        
+        .total-revenue {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 3rem;
+            font-weight: 700;
+            margin: 1rem 0;
+            background: linear-gradient(135deg, #fff 0%, var(--accent) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        .branches-summary {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+        
+        .branch-card {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: var(--radius);
+            padding: 1.5rem;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        .branch-name {
+            font-size: 1.25rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            color: var(--accent);
+        }
+        
+        /* KATEGORİ KARTLARI */
+        .categories-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.5rem;
+            margin-bottom: 2.5rem;
+        }
+        
+        .category-card {
+            background: white;
+            border-radius: var(--radius-lg);
+            padding: 1.75rem;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--gray-100);
+            transition: var(--transition);
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .category-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+        }
+        
+        .category-card.maintenance::before { background: var(--maintenance); }
+        .category-card.engine::before { background: var(--engine); }
+        .category-card.transmission::before { background: var(--transmission); }
+        .category-card.campaign::before { background: var(--campaign); }
+        .category-card.additional::before { background: var(--additional); }
+        .category-card.other::before { background: var(--other); }
+        
+        .category-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-lg);
+        }
+        
+        .category-header {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+        
+        .category-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.25rem;
+            color: white;
+        }
+        
+        .category-card.maintenance .category-icon { background: var(--maintenance); }
+        .category-card.engine .category-icon { background: var(--engine); }
+        .category-card.transmission .category-icon { background: var(--transmission); }
+        .category-card.campaign .category-icon { background: var(--campaign); }
+        .category-card.additional .category-icon { background: var(--additional); }
+        .category-card.other .category-icon { background: var(--other); }
+        
+        .category-title {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: var(--primary);
+        }
+        
+        .category-revenue {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 2rem;
+            font-weight: 700;
+            margin: 0.5rem 0;
+        }
+        
+        .category-percentage {
+            font-size: 0.875rem;
+            color: var(--gray-600);
+        }
+        
+        /* İŞLEM SAYFALARI */
+        .category-page {
+            padding: 2.5rem;
+            display: none;
+        }
+        
+        .page-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+            padding-bottom: 1.5rem;
+            border-bottom: 1px solid var(--gray-200);
+        }
+        
+        .page-title {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 1.75rem;
+            font-weight: 600;
+            color: var(--primary);
+        }
+        
+        .stats-cards {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+        
+        .stat-card {
+            background: white;
+            border-radius: var(--radius);
+            padding: 1.5rem;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--gray-100);
+            text-align: center;
+        }
+        
+        .stat-value {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin: 0.5rem 0;
+        }
+        
+        .stat-label {
+            font-size: 0.875rem;
+            color: var(--gray-600);
+        }
+        
+        /* FORM ALANI */
+        .form-section {
+            background: white;
+            border-radius: var(--radius-lg);
+            padding: 2rem;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--gray-100);
+            margin-bottom: 2rem;
+        }
+        
+        .form-title {
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: var(--primary);
+            margin-bottom: 1.5rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid var(--gray-200);
+        }
+        
+        .form-row {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+        
+        .form-group {
+            margin-bottom: 1rem;
+        }
+        
+        .form-label {
+            display: block;
+            font-size: 0.875rem;
+            font-weight: 600;
+            color: var(--gray-700);
+            margin-bottom: 0.5rem;
+        }
+        
+        .form-control {
+            width: 100%;
+            padding: 0.75rem 1rem;
+            border: 1px solid var(--gray-300);
+            border-radius: var(--radius);
+            font-size: 0.9rem;
+            color: var(--gray-800);
+            transition: var(--transition);
+        }
+        
+        .form-control:focus {
+            outline: none;
+            border-color: var(--accent);
+            box-shadow: 0 0 0 3px rgba(0, 212, 170, 0.1);
+        }
+        
+        .status-btn {
+            padding: 0.5rem 1rem;
+            border: none;
+            border-radius: var(--radius);
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        
+        .status-btn.pending {
+            background: var(--warning);
+            color: white;
+        }
+        
+        .status-btn.completed {
+            background: var(--success);
+            color: white;
+        }
+        
+        /* TABLO */
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 1rem;
+        }
+        
+        .data-table th {
+            background: var(--gray-50);
+            padding: 1rem 1.25rem;
+            text-align: left;
+            font-weight: 600;
+            color: var(--gray-700);
+            border-bottom: 2px solid var(--gray-200);
+            font-size: 0.875rem;
+        }
+        
+        .data-table td {
+            padding: 1rem 1.25rem;
+            border-bottom: 1px solid var(--gray-100);
+            color: var(--gray-700);
+        }
+        
+        .action-buttons {
+            display: flex;
+            gap: 0.5rem;
+        }
+        
+        .btn {
+            padding: 0.5rem 1rem;
+            border-radius: var(--radius);
+            font-weight: 600;
+            font-size: 0.875rem;
+            border: none;
+            cursor: pointer;
+            transition: var(--transition);
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .btn-primary {
+            background: var(--secondary);
+            color: white;
+        }
+        
+        .btn-secondary {
+            background: var(--gray-200);
+            color: var(--gray-700);
+        }
+        
+        .btn-success {
+            background: var(--success);
+            color: white;
+        }
+        
+        .btn-danger {
+            background: var(--danger);
+            color: white;
+        }
+        
+        /* MODAL */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            backdrop-filter: blur(5px);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem;
+        }
+        
+        .modal-content {
+            background: white;
+            border-radius: var(--radius-lg);
+            width: 100%;
+            max-width: 800px;
+            max-height: 90vh;
+            overflow-y: auto;
+            box-shadow: var(--shadow-xl);
+        }
+        
+        /* EK BULGU HEDEF KARTLARI */
+        .target-cards {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+        
+        .target-card {
+            background: white;
+            border-radius: var(--radius-lg);
+            padding: 1.5rem;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--gray-100);
+        }
+        
+        .target-card-header {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+        
+        .target-card-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.25rem;
+            color: white;
+        }
+        
+        .target-card.yearly .target-card-icon { background: linear-gradient(135deg, #ef4444 0%, #f87171 100%); }
+        .target-card.monthly .target-card-icon { background: linear-gradient(135deg, #3b82f6 0%, #60a5fa 100%); }
+        .target-card.daily .target-card-icon { background: linear-gradient(135deg, #10b981 0%, #34d399 100%); }
+        
+        .target-card-title {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: var(--primary);
+        }
+        
+        .target-values {
+            margin-top: 1rem;
+        }
+        
+        .target-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 0.75rem;
+            padding-bottom: 0.75rem;
+            border-bottom: 1px solid var(--gray-100);
+        }
+        
+        .target-label {
+            font-weight: 500;
+            color: var(--gray-600);
+        }
+        
+        .target-value {
+            font-weight: 600;
+            color: var(--gray-800);
+        }
+        
+        .target-value.target { color: var(--primary); }
+        .target-value.completed { color: var(--success); }
+        .target-value.remaining { color: var(--warning); }
+        
+        /* EK BULGU İSTATİSTİK */
+        .additional-stats {
+            background: linear-gradient(135deg, rgba(16, 185, 129, 0.1) 0%, rgba(16, 185, 129, 0.05) 100%);
+            border-radius: var(--radius-lg);
+            padding: 2rem;
+            margin-bottom: 2rem;
+            border: 1px solid rgba(16, 185, 129, 0.2);
+        }
+        
+        .additional-stats-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 2rem;
+        }
+        
+        .stat-item {
+            text-align: center;
+        }
+        
+        .stat-item-value {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--additional);
+            margin-bottom: 0.5rem;
+        }
+        
+        .stat-item-label {
+            font-size: 0.9rem;
+            color: var(--gray-600);
+        }
+        
+        /* YIL SONU TAHMİNİ */
+        .year-prediction {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--gray-900) 100%);
+            color: white;
+            border-radius: var(--radius-lg);
+            padding: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: var(--shadow-lg);
+        }
+        
+        .prediction-value {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--accent);
+            margin: 1rem 0;
+            text-align: center;
+        }
+        
+        .prediction-detail {
+            text-align: center;
+            font-size: 0.95rem;
+            color: rgba(255, 255, 255, 0.9);
+            margin-top: 1rem;
+        }
+        
+        /* TOAST MESAJI */
+        .toast {
+            position: fixed;
+            top: 2rem;
+            right: 2rem;
+            padding: 1rem 1.5rem;
+            border-radius: var(--radius);
+            background: var(--white);
+            box-shadow: var(--shadow-lg);
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            z-index: 1001;
+            transform: translateX(120%);
+            opacity: 0;
+            transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.5s ease;
+            border-left: 4px solid var(--accent);
+        }
+        
+        .toast.show {
+            transform: translateX(0);
+            opacity: 1;
+        }
+        
+        .toast.success { border-left-color: var(--success); }
+        .toast.error { border-left-color: var(--danger); }
+        .toast.warning { border-left-color: var(--warning); }
+        
+        /* BADGE STYLES */
+        .badge {
+            display: inline-block;
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        
+        .badge-success { background: var(--success); color: white; }
+        .badge-danger { background: var(--danger); color: white; }
+        .badge-warning { background: var(--warning); color: white; }
+        .badge-info { background: var(--secondary); color: white; }
+        .badge-secondary { background: var(--gray-500); color: white; }
+        
+        /* YENİ KULLANICI MODAL */
+        .add-user-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            backdrop-filter: blur(10px);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+        }
+        
+        .add-user-modal .modal-content {
+            max-width: 900px;
+        }
+        
+        .add-user-modal .modal-header {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--gray-900) 100%);
+            color: white;
+            padding: 2rem;
+            border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+        }
+        
+        .add-user-modal .modal-header h2 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 1.75rem;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+        
+        .add-user-modal .modal-body {
+            padding: 2rem;
+            max-height: calc(90vh - 200px);
+            overflow-y: auto;
+        }
+        
+        .permissions-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1rem;
+            margin: 1rem 0;
+        }
+        
+        .permission-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        /* RESPONSIVE */
+        @media (max-width: 1400px) {
+            .categories-grid,
+            .target-cards {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .form-row {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .stats-cards {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .additional-stats-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        @media (max-width: 1024px) {
+            .app-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .sidebar {
+                display: none;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .luxury-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 1rem;
+                padding: 1rem;
+            }
+            
+            .dashboard-section,
+            .category-page {
+                padding: 1rem;
+            }
+            
+            .categories-grid,
+            .target-cards {
+                grid-template-columns: 1fr;
+            }
+            
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+            
+            .filter-section {
+                flex-direction: column;
+                align-items: stretch;
+            }
+            
+            .branches-summary {
+                grid-template-columns: 1fr;
+            }
+            
+            .stats-cards {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .permissions-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .stats-cards {
+                grid-template-columns: 1fr;
+            }
+            
+            .permissions-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- LOGIN SAYFASI -->
+    <div class="login-container" id="loginContainer">
+        <div class="login-box">
+            <div class="login-logo">
+                <div class="logo-icon">
+                    <i class="fas fa-chart-line"></i>
+                </div>
+                <h1>BÜYÜKKARCI</h1>
+                <p>Ciro Takip Sistemi</p>
+            </div>
+            
+            <form class="login-form" id="loginForm">
+                <div class="form-group">
+                    <label for="username">Kullanıcı Adı</label>
+                    <input type="text" id="username" placeholder="Kullanıcı adınız" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="password">Şifre</label>
+                    <input type="password" id="password" placeholder="Şifreniz" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="branch">Şube Seçimi</label>
+                    <select id="branch" required>
+                        <option value="">-- Şube Seçin --</option>
+                        <option value="aliaga">ALİAĞA ŞUBESİ</option>
+                        <option value="kemalpasa">KEMALPAŞA ŞUBESİ</option>
+                    </select>
+                </div>
+                
+                <div class="login-error" id="loginError">
+                    Kullanıcı adı veya şifre hatalı!
+                </div>
+                
+                <button type="submit" class="login-btn">
+                    <i class="fas fa-sign-in-alt"></i> Giriş Yap
+                </button>
+            </form>
+        </div>
+    </div>
+    
+    <!-- PANEL KONTEYNERI -->
+    <div class="panel-container" id="panelContainer">
+        <div class="app-container">
+            <!-- SIDEBAR -->
+            <div class="sidebar">
+                <div class="logo-container">
+                    <div class="logo-icon">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <div class="logo-text">
+                        <h1>BÜYÜKKARCI</h1>
+                        <p>Ciro Takip Sistemi</p>
+                    </div>
+                </div>
+                
+                <!-- GENEL BAKIŞ -->
+                <div class="nav-section">
+                    <div class="section-title">Genel Bakış</div>
+                    <nav class="nav-menu">
+                        <a href="#" class="nav-item active" onclick="showPage('dashboard')">
+                            <i class="fas fa-tachometer-alt nav-icon"></i>
+                            <span class="nav-text">Toplam Ciro</span>
+                        </a>
+                        <a href="#" class="nav-item" onclick="showPage('history')">
+                            <i class="fas fa-history nav-icon"></i>
+                            <span class="nav-text">Geçmiş Dönem</span>
+                        </a>
+                    </nav>
+                </div>
+                
+                <!-- İŞLEM KATEGORİLERİ -->
+                <div class="nav-section">
+                    <div class="section-title">İşlemler</div>
+                    <nav class="nav-menu" id="categoryMenu">
+                        <a href="#" class="nav-item" data-category="maintenance" onclick="showCategoryPage('maintenance')">
+                            <i class="fas fa-car nav-icon"></i>
+                            <span class="nav-text">Bakım</span>
+                            <span class="nav-badge" id="maintenance-count">0</span>
+                        </a>
+                        <a href="#" class="nav-item" data-category="engine" onclick="showCategoryPage('engine')">
+                            <i class="fas fa-cog nav-icon"></i>
+                            <span class="nav-text">Motor</span>
+                            <span class="nav-badge" id="engine-count">0</span>
+                        </a>
+                        <a href="#" class="nav-item" data-category="transmission" onclick="showCategoryPage('transmission')">
+                            <i class="fas fa-exchange-alt nav-icon"></i>
+                            <span class="nav-text">Şanzıman</span>
+                            <span class="nav-badge" id="transmission-count">0</span>
+                        </a>
+                        <a href="#" class="nav-item" data-category="campaign" onclick="showCategoryPage('campaign')">
+                            <i class="fas fa-tag nav-icon"></i>
+                            <span class="nav-text">Kampanya</span>
+                            <span class="nav-badge" id="campaign-count">0</span>
+                        </a>
+                        <a href="#" class="nav-item" data-category="additional" onclick="showCategoryPage('additional')">
+                            <i class="fas fa-search-plus nav-icon"></i>
+                            <span class="nav-text">Ek Bulgu</span>
+                            <span class="nav-badge" id="additional-count">0</span>
+                        </a>
+                        <a href="#" class="nav-item" data-category="other" onclick="showCategoryPage('other')">
+                            <i class="fas fa-tasks nav-icon"></i>
+                            <span class="nav-text">Diğer İşlemler</span>
+                            <span class="nav-badge" id="other-count">0</span>
+                        </a>
+                    </nav>
+                </div>
+                
+                <!-- SİSTEM -->
+                <div class="nav-section" id="system-section" style="display: none;">
+                    <div class="section-title">Sistem</div>
+                    <nav class="nav-menu">
+                        <a href="#" class="nav-item" onclick="showPage('settings')">
+                            <i class="fas fa-cogs nav-icon"></i>
+                            <span class="nav-text">Ayarlar</span>
+                        </a>
+                        <a href="#" class="nav-item" onclick="showPage('users')">
+                            <i class="fas fa-users-cog nav-icon"></i>
+                            <span class="nav-text">Kullanıcılar</span>
+                            <span class="nav-badge" id="user-count-badge">0</span>
+                        </a>
+                    </nav>
+                </div>
+                
+                <!-- AY GÖSTERGESİ -->
+                <div class="month-indicator">
+                    <div class="current-month" id="currentMonth">Ocak 2026</div>
+                    <div class="month-total" id="monthTotal">0 TL</div>
+                    <div style="font-size: 0.75rem; color: rgba(255,255,255,0.6); margin-top: 0.5rem;">
+                        <button onclick="resetMonth()" style="background: none; border: 1px solid rgba(255,255,255,0.3); color: white; padding: 0.25rem 0.75rem; border-radius: 20px; font-size: 0.7rem; cursor: pointer;">
+                            Ayı Sıfırla
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- ANA İÇERİK -->
+            <div class="main-content">
+                <!-- HEADER -->
+                <header class="luxury-header">
+                    <div class="header-left">
+                        <h1 id="pageTitle">Toplam Ciro</h1>
+                        <p id="pageSubtitle">Gerçek zamanlı ciro takip sistemi</p>
+                        <div class="user-info" id="userInfoDisplay">
+                            <!-- Kullanıcı bilgisi buraya gelecek -->
+                        </div>
+                    </div>
+                    <div class="header-actions">
+                        <button class="btn btn-danger" onclick="logout()">
+                            <i class="fas fa-sign-out-alt"></i> Çıkış
+                        </button>
+                    </div>
+                </header>
+                
+                <!-- FİLTRE ALANI -->
+                <div class="filter-section" id="filterSection">
+                    <div class="filter-group">
+                        <span class="filter-label">Başlangıç:</span>
+                        <input type="date" id="filterStartDate" class="date-input">
+                    </div>
+                    <div class="filter-group">
+                        <span class="filter-label">Bitiş:</span>
+                        <input type="date" id="filterEndDate" class="date-input">
+                    </div>
+                    <div class="filter-group">
+                        <span class="filter-label">Danışman:</span>
+                        <select id="filterAdvisor" class="date-input">
+                            <option value="">Tümü</option>
+                        </select>
+                    </div>
+                    <button class="filter-btn" onclick="applyFilters()">
+                        <i class="fas fa-filter"></i> Filtrele
+                    </button>
+                    <button class="btn btn-secondary" onclick="clearFilters()">
+                        <i class="fas fa-times"></i> Temizle
+                    </button>
+                </div>
+                
+                <!-- DASHBOARD SAYFASI -->
+                <section class="dashboard-section" id="dashboard-page">
+                    <div class="total-revenue-card">
+                        <div class="section-header">
+                            <div>
+                                <h2 class="section-title-main" style="color: white;">Toplam Ciro</h2>
+                                <p class="section-subtitle" style="color: rgba(255,255,255,0.8);">Bu ayki toplam ciroyu görüntüleyin</p>
+                            </div>
+                        </div>
+                        
+                        <div class="total-revenue" id="totalRevenue">0 TL</div>
+                        
+                        <div class="branches-summary">
+                            <div class="branch-card">
+                                <div class="branch-name">ALİAĞA ŞUBESİ</div>
+                                <div style="font-size: 2rem; font-weight: 700;" id="aliaga-total">0 TL</div>
+                                <div style="font-size: 0.875rem; color: rgba(255,255,255,0.8); margin-top: 0.5rem;">
+                                    Toplam işlem: <span id="aliaga-count">0</span>
+                                </div>
+                            </div>
+                            <div class="branch-card">
+                                <div class="branch-name">KEMALPAŞA ŞUBESİ</div>
+                                <div style="font-size: 2rem; font-weight: 700;" id="kemalpasa-total">0 TL</div>
+                                <div style="font-size: 0.875rem; color: rgba(255,255,255,0.8); margin-top: 0.5rem;">
+                                    Toplam işlem: <span id="kemalpasa-count">0</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="section-header">
+                        <h2 class="section-title-main">Kategori Bazlı Ciro</h2>
+                        <p class="section-subtitle">Her kategorinin toplam ciraya katkısı</p>
+                    </div>
+                    
+                    <div class="categories-grid" id="categoriesGrid">
+                        <!-- Kategori kartları JavaScript ile doldurulacak -->
+                    </div>
+                </section>
+                
+                <!-- KATEGORİ SAYFALARI -->
+                <!-- Bu sayfalar JavaScript ile dinamik olarak oluşturulacak -->
+                
+                <!-- AYARLAR SAYFASI -->
+                <section class="dashboard-section" id="settings-page" style="display: none;">
+                    <div class="section-header">
+                        <div>
+                            <h2 class="section-title-main">Sistem Ayarları</h2>
+                            <p class="section-subtitle">Genel sistem ayarları</p>
+                        </div>
+                        <button class="btn btn-primary" onclick="saveSettings()">
+                            <i class="fas fa-save"></i> Ayarları Kaydet
+                        </button>
+                    </div>
+                    
+                    <div class="form-section">
+                        <h3 class="form-title">Ek Bulgu Hedef Ayarları</h3>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label class="form-label">Yıllık Hedef (TL)</label>
+                                <input type="number" id="annual-target" class="form-control" value="18000000">
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Aylık Hedef (TL)</label>
+                                <input type="number" id="monthly-target" class="form-control" value="1500000">
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Günlük Hedef (TL)</label>
+                                <input type="number" id="daily-target" class="form-control" value="100000">
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Çalışma Günü (Haftada)</label>
+                                <select id="work-days" class="form-control">
+                                    <option value="5">5 Gün</option>
+                                    <option value="6" selected>6 Gün</option>
+                                    <option value="7">7 Gün</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+                
+                <!-- KULLANICI YÖNETİM SAYFASI -->
+                <section class="dashboard-section" id="users-page" style="display: none;">
+                    <div class="section-header">
+                        <div>
+                            <h2 class="section-title-main">Kullanıcı Yönetimi</h2>
+                            <p class="section-subtitle">Kullanıcı hesaplarını oluştur, düzenle ve yönet</p>
+                        </div>
+                        <button class="btn btn-primary" onclick="showAddUserModal()">
+                            <i class="fas fa-user-plus"></i> Yeni Kullanıcı
+                        </button>
+                    </div>
+                    
+                    <div class="form-section">
+                        <div class="table-container">
+                            <table class="data-table">
+                                <thead>
+                                    <tr>
+                                        <th>Kullanıcı Adı</th>
+                                        <th>Ad Soyad</th>
+                                        <th>Rol</th>
+                                        <th>Şube</th>
+                                        <th>Durum</th>
+                                        <th>Oluşturulma</th>
+                                        <th>İşlemler</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="users-table-body">
+                                    <!-- Kullanıcılar buraya yüklenecek -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+                
+                <!-- GEÇMİŞ DÖNEM SAYFASI -->
+                <section class="dashboard-section" id="history-page" style="display: none;">
+                    <div class="section-header">
+                        <div>
+                            <h2 class="section-title-main">Geçmiş Dönem</h2>
+                            <p class="section-subtitle">Önceki aylara ait ciro verileri</p>
+                        </div>
+                    </div>
+                    
+                    <div class="form-section">
+                        <div class="table-container">
+                            <table class="data-table">
+                                <thead>
+                                    <tr>
+                                        <th>Ay/Yıl</th>
+                                        <th>Toplam Ciro</th>
+                                        <th>Bakım</th>
+                                        <th>Motor</th>
+                                        <th>Şanzıman</th>
+                                        <th>Kampanya</th>
+                                        <th>Ek Bulgu</th>
+                                        <th>Diğer</th>
+                                        <th>İşlem</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="history-table-body">
+                                    <!-- Geçmiş veriler buraya yüklenecek -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </div>
+    </div>
+
+    <!-- TOAST MESAJI -->
+    <div class="toast" id="toast">
+        <i class="fas fa-check-circle" id="toast-icon"></i>
+        <div>
+            <div id="toast-title">Başarılı</div>
+            <div id="toast-message">İşlem başarıyla tamamlandı.</div>
+        </div>
+    </div>
+
+    <!-- YENİ KULLANICI MODALI -->
+    <div class="add-user-modal" id="addUserModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2><i class="fas fa-user-plus"></i> Yeni Kullanıcı Ekle</h2>
+                <button class="close-modal" onclick="closeAddUserModal()" style="background: none; border: none; color: white; font-size: 1.5rem; cursor: pointer;">×</button>
+            </div>
+            <div class="modal-body">
+                <form id="addUserForm">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label">Kullanıcı Adı *</label>
+                            <input type="text" id="new-username" class="form-control" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Şifre *</label>
+                            <input type="password" id="new-password" class="form-control" required>
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label">Ad Soyad *</label>
+                            <input type="text" id="new-fullname" class="form-control" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">E-posta</label>
+                            <input type="email" id="new-email" class="form-control">
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label">Rol *</label>
+                            <select id="new-role" class="form-control" required>
+                                <option value="">Seçiniz</option>
+                                <option value="admin">Admin</option>
+                                <option value="yetkili">Yetkili</option>
+                                <option value="izleyici">İzleyici</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Şube *</label>
+                            <select id="new-branch" class="form-control" required>
+                                <option value="">Seçiniz</option>
+                                <option value="aliaga">Aliağa</option>
+                                <option value="kemalpasa">Kemalpaşa</option>
+                                <option value="both">Her İkisi</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">İzinler</label>
+                        <div class="permissions-grid">
+                            <div class="permission-item">
+                                <input type="checkbox" id="perm-maintenance" checked>
+                                <label for="perm-maintenance">Bakım</label>
+                            </div>
+                            <div class="permission-item">
+                                <input type="checkbox" id="perm-engine" checked>
+                                <label for="perm-engine">Motor</label>
+                            </div>
+                            <div class="permission-item">
+                                <input type="checkbox" id="perm-transmission" checked>
+                                <label for="perm-transmission">Şanzıman</label>
+                            </div>
+                            <div class="permission-item">
+                                <input type="checkbox" id="perm-campaign" checked>
+                                <label for="perm-campaign">Kampanya</label>
+                            </div>
+                            <div class="permission-item">
+                                <input type="checkbox" id="perm-additional" checked>
+                                <label for="perm-additional">Ek Bulgu</label>
+                            </div>
+                            <div class="permission-item">
+                                <input type="checkbox" id="perm-other" checked>
+                                <label for="perm-other">Diğer</label>
+                            </div>
+                            <div class="permission-item">
+                                <input type="checkbox" id="perm-add">
+                                <label for="perm-add">Ekleme</label>
+                            </div>
+                            <div class="permission-item">
+                                <input type="checkbox" id="perm-edit">
+                                <label for="perm-edit">Düzenleme</label>
+                            </div>
+                            <div class="permission-item">
+                                <input type="checkbox" id="perm-delete">
+                                <label for="perm-delete">Silme</label>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="form-actions" style="margin-top: 2rem; display: flex; gap: 1rem; justify-content: flex-end;">
+                        <button type="submit" class="btn btn-primary">
+                            <i class="fas fa-save"></i> Kullanıcıyı Kaydet
+                        </button>
+                        <button type="button" class="btn btn-secondary" onclick="closeAddUserModal()">
+                            <i class="fas fa-times"></i> İptal
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ================= SİSTEM DEĞİŞKENLERİ =================
+        let currentUser = null;
+        let currentPage = 'dashboard';
+        let currentCategory = null;
+        let editingItemId = null;
+        
+        // Veritabanı yapısı
+        const categories = ['maintenance', 'engine', 'transmission', 'campaign', 'additional', 'other'];
+        const categoryNames = {
+            'maintenance': 'Bakım',
+            'engine': 'Motor',
+            'transmission': 'Şanzıman',
+            'campaign': 'Kampanya',
+            'additional': 'Ek Bulgu',
+            'other': 'Diğer İşlemler'
+        };
+        
+        // Aylık veri yapısı
+        let monthlyData = {
+            month: new Date().getMonth() + 1,
+            year: new Date().getFullYear(),
+            data: {}
+        };
+        
+        // Ek Bulgu Hedef Ayarları
+        let targetSettings = {
+            annual: 18000000,
+            monthly: 1500000,
+            daily: 100000,
+            workDays: 6
+        };
+        
+        // ================= BAŞLANGIÇ =================
+        document.addEventListener('DOMContentLoaded', function() {
+            initializeSystem();
+            setupEventListeners();
+        });
+        
+        function initializeSystem() {
+            // Hedef ayarlarını yükle
+            const savedSettings = localStorage.getItem('buyukkarci_target_settings');
+            if (savedSettings) {
+                targetSettings = JSON.parse(savedSettings);
+            }
+            
+            // Mevcut kullanıcı kontrolü
+            const savedUser = localStorage.getItem('buyukkarci_user');
+            if (savedUser) {
+                currentUser = JSON.parse(savedUser);
+                showPanel();
+                updateUserInfo();
+                checkAdminMenu();
+                loadMonthlyData();
+                updateDashboard();
+                loadAdvisors();
+            } else {
+                showLogin();
+            }
+            
+            // Aylık veriyi yükle
+            const savedMonthlyData = localStorage.getItem('buyukkarci_monthly_data');
+            if (savedMonthlyData) {
+                monthlyData = JSON.parse(savedMonthlyData);
+                updateMonthIndicator();
+            }
+        }
+        
+        function setupEventListeners() {
+            // Login form
+            document.getElementById('loginForm').addEventListener('submit', handleLogin);
+            
+            // Filtre değişiklikleri
+            document.getElementById('filterStartDate').addEventListener('change', applyFilters);
+            document.getElementById('filterEndDate').addEventListener('change', applyFilters);
+            document.getElementById('filterAdvisor').addEventListener('change', applyFilters);
+            
+            // Yeni kullanıcı formu
+            document.getElementById('addUserForm').addEventListener('submit', function(e) {
+                e.preventDefault();
+                addNewUser();
+            });
+        }
+        
+        // ================= KULLANICI YÖNETİMİ =================
+        
+        // Kullanıcı veritabanını al
+        function getUsersDatabase() {
+            let users = localStorage.getItem('buyukkarci_users_db');
+            if (!users) {
+                // İlk kurulumda varsayılan kullanıcılar
+                const defaultUsers = {
+                    'admin': {
+                        password: 'admin123',
+                        name: 'Sistem Yöneticisi',
+                        role: 'admin',
+                        branch: 'both',
+                        email: 'admin@buyukkarci.com',
+                        permissions: ['all'],
+                        created: new Date().toISOString(),
+                        status: 'active'
+                    },
+                    'aliaga_yetkili': {
+                        password: 'aliaga123',
+                        name: 'Aliaga Yetkilisi',
+                        role: 'yetkili',
+                        branch: 'aliaga',
+                        email: 'aliaga@buyukkarci.com',
+                        permissions: ['maintenance', 'engine', 'transmission', 'campaign', 'additional', 'other', 'add', 'edit'],
+                        created: new Date().toISOString(),
+                        status: 'active'
+                    },
+                    'kemalpasa_yetkili': {
+                        password: 'kemalpasa123',
+                        name: 'Kemalpasa Yetkilisi',
+                        role: 'yetkili',
+                        branch: 'kemalpasa',
+                        email: 'kemalpasa@buyukkarci.com',
+                        permissions: ['maintenance', 'engine', 'transmission', 'campaign', 'additional', 'other', 'add', 'edit'],
+                        created: new Date().toISOString(),
+                        status: 'active'
+                    },
+                    'izleyici': {
+                        password: 'izleyici123',
+                        name: 'İzleyici Kullanıcı',
+                        role: 'izleyici',
+                        branch: 'both',
+                        email: 'izleyici@buyukkarci.com',
+                        permissions: ['maintenance', 'engine', 'transmission', 'campaign', 'additional', 'other'],
+                        created: new Date().toISOString(),
+                        status: 'active'
+                    }
+                };
+                localStorage.setItem('buyukkarci_users_db', JSON.stringify(defaultUsers));
+                users = defaultUsers;
+            } else {
+                users = JSON.parse(users);
+            }
+            return users;
+        }
+        
+        // Admin menü kontrolü
+        function checkAdminMenu() {
+            const systemSection = document.getElementById('system-section');
+            if (currentUser && currentUser.role === 'admin') {
+                systemSection.style.display = 'block';
+            } else {
+                systemSection.style.display = 'none';
+            }
+        }
+        
+        // Kullanıcı sayısını güncelle
+        function updateUserCount() {
+            const users = getUsersDatabase();
+            const count = Object.keys(users).length;
+            document.getElementById('user-count-badge').textContent = count;
+        }
+        
+        // ================= LOGİN SİSTEMİ =================
+        function handleLogin(e) {
+            e.preventDefault();
+            
+            const username = document.getElementById('username').value;
+            const password = document.getElementById('password').value;
+            const branch = document.getElementById('branch').value;
+            
+            if (username && password && branch) {
+                // Kullanıcı veritabanı kontrolü
+                const users = getUsersDatabase();
+                const user = users[username];
+                
+                if (user && user.password === password && user.status === 'active') {
+                    // Şube kontrolü
+                    if (user.branch !== 'both' && user.branch !== branch) {
+                        showLoginError('Bu şubeye erişim yetkiniz yok!');
+                        return;
+                    }
+                    
+                    // Giriş başarılı
+                    currentUser = {
+                        username: username,
+                        name: user.name,
+                        role: user.role,
+                        branch: branch,
+                        permissions: user.permissions
+                    };
+                    
+                    localStorage.setItem('buyukkarci_user', JSON.stringify(currentUser));
+                    showPanel();
+                    updateUserInfo();
+                    checkAdminMenu();
+                    loadMonthlyData();
+                    updateDashboard();
+                    loadAdvisors();
+                    showToast('Giriş Başarılı', 'Hoş geldiniz ' + user.name, 'success');
+                } else if (user && user.status !== 'active') {
+                    showLoginError('Bu kullanıcı hesabı pasif durumda!');
+                } else {
+                    showLoginError('Kullanıcı adı veya şifre hatalı!');
+                }
+            } else {
+                showLoginError('Lütfen tüm alanları doldurun!');
+            }
+        }
+        
+        function showLoginError(message) {
+            const errorDiv = document.getElementById('loginError');
+            errorDiv.textContent = message;
+            errorDiv.style.display = 'block';
+            setTimeout(() => errorDiv.style.display = 'none', 3000);
+        }
+        
+        function showLogin() {
+            document.getElementById('loginContainer').style.display = 'flex';
+            document.getElementById('panelContainer').style.display = 'none';
+        }
+        
+        function showPanel() {
+            document.getElementById('loginContainer').style.display = 'none';
+            document.getElementById('panelContainer').style.display = 'block';
+        }
+        
+        function updateUserInfo() {
+            if (!currentUser) return;
+            
+            const userInfoDiv = document.getElementById('userInfoDisplay');
+            userInfoDiv.innerHTML = `
+                <i class="fas fa-user"></i>
+                <span class="user-branch">${currentUser.branch.toUpperCase()}</span>
+                <span class="user-role">• ${currentUser.name} (${currentUser.role.toUpperCase()})</span>
+            `;
+        }
+        
+        function logout() {
+            localStorage.removeItem('buyukkarci_user');
+            currentUser = null;
+            showLogin();
+            document.getElementById('username').value = '';
+            document.getElementById('password').value = '';
+            document.getElementById('branch').value = '';
+        }
+        
+        // ================= SAYFA YÖNETİMİ =================
+        function showPage(pageName) {
+            // Admin kontrolü
+            if ((pageName === 'settings' || pageName === 'users') && currentUser.role !== 'admin') {
+                showToast('Erişim Engellendi', 'Bu sayfaya sadece admin erişebilir.', 'error');
+                return;
+            }
+            
+            // Tüm sayfaları gizle
+            document.querySelectorAll('.dashboard-section, .category-page').forEach(el => {
+                el.style.display = 'none';
+            });
+            
+            // Aktif menüyü güncelle
+            document.querySelectorAll('.nav-item').forEach(item => {
+                item.classList.remove('active');
+            });
+            
+            // Filtre bölümünü göster/gizle
+            const filterSection = document.getElementById('filterSection');
+            
+            // Sayfayı göster
+            currentPage = pageName;
+            const pageElement = document.getElementById(`${pageName}-page`);
+            
+            if (pageElement) {
+                pageElement.style.display = 'block';
+                
+                // Başlıkları güncelle
+                updatePageTitles(pageName);
+                
+                // Filtre bölümünü kontrol et
+                if (pageName === 'dashboard' || pageName === 'history') {
+                    filterSection.style.display = 'flex';
+                } else if (pageName.startsWith('category-')) {
+                    filterSection.style.display = 'flex';
+                    // Kategoriye özgü filtreleri yükle
+                    loadCategoryFilters(currentCategory);
+                } else {
+                    filterSection.style.display = 'none';
+                }
+                
+                // Menü aktifliği
+                if (pageName === 'dashboard') {
+                    document.querySelector('.nav-item[onclick="showPage(\'dashboard\')"]').classList.add('active');
+                } else if (pageName === 'history') {
+                    document.querySelector('.nav-item[onclick="showPage(\'history\')"]').classList.add('active');
+                    loadHistoryData();
+                } else if (pageName === 'settings') {
+                    document.querySelector('.nav-item[onclick="showPage(\'settings\')"]').classList.add('active');
+                    loadSettings();
+                } else if (pageName === 'users') {
+                    document.querySelector('.nav-item[onclick="showPage(\'users\')"]').classList.add('active');
+                    loadUsersTable();
+                    updateUserCount();
+                }
+            }
+        }
+        
+        function showCategoryPage(category) {
+            // Yetki kontrolü
+            if (!currentUser.permissions.includes('all') && !currentUser.permissions.includes(category)) {
+                showToast('Erişim Engellendi', 'Bu kategoriye erişim yetkiniz yok.', 'error');
+                return;
+            }
+            
+            currentCategory = category;
+            
+            // Kategori sayfasını oluştur veya göster
+            let pageId = `category-${category}-page`;
+            let pageElement = document.getElementById(pageId);
+            
+            if (!pageElement) {
+                createCategoryPage(category);
+                pageElement = document.getElementById(pageId);
+            }
+            
+            showPage(`category-${category}`);
+            
+            // Menü aktifliği
+            document.querySelectorAll('.nav-item').forEach(item => {
+                item.classList.remove('active');
+            });
+            document.querySelector(`.nav-item[data-category="${category}"]`).classList.add('active');
+            
+            // Kategoriye özgü içeriği yükle
+            loadCategoryData(category);
+        }
+        
+        function updatePageTitles(pageName) {
+            const titleMap = {
+                'dashboard': { title: 'Toplam Ciro', subtitle: 'Gerçek zamanlı ciro takip sistemi' },
+                'history': { title: 'Geçmiş Dönem', subtitle: 'Önceki aylara ait ciro verileri' },
+                'settings': { title: 'Sistem Ayarları', subtitle: 'Genel sistem ayarları' },
+                'users': { title: 'Kullanıcı Yönetimi', subtitle: 'Kullanıcı hesaplarını yönetin' },
+                'category-maintenance': { title: 'Bakım İşlemleri', subtitle: 'Bakım cirosu takip sistemi' },
+                'category-engine': { title: 'Motor İşlemleri', subtitle: 'Motor onarım cirosu takip sistemi' },
+                'category-transmission': { title: 'Şanzıman İşlemleri', subtitle: 'Şanzıman onarım cirosu takip sistemi' },
+                'category-campaign': { title: 'Kampanya İşlemleri', subtitle: 'Kampanya cirosu takip sistemi' },
+                'category-additional': { title: 'Ek Bulgu İşlemleri', subtitle: 'Ek bulgu cirosu takip sistemi' },
+                'category-other': { title: 'Diğer İşlemler', subtitle: 'Diğer işlemler cirosu takip sistemi' }
+            };
+            
+            const titles = titleMap[pageName] || { title: 'Sayfa', subtitle: '' };
+            document.getElementById('pageTitle').textContent = titles.title;
+            document.getElementById('pageSubtitle').textContent = titles.subtitle;
+        }
+        
+        // ================= VERİ YÖNETİMİ =================
+        function loadMonthlyData() {
+            // Aylık veriyi localStorage'dan yükle veya yeni oluştur
+            const currentMonth = new Date().getMonth() + 1;
+            const currentYear = new Date().getFullYear();
+            
+            if (!monthlyData.data[currentMonth]) {
+                monthlyData.data[currentMonth] = {
+                    year: currentYear,
+                    branches: {
+                        aliaga: {},
+                        kemalpasa: {}
+                    }
+                };
+                
+                // Her kategori için boş veri yapısı oluştur
+                categories.forEach(category => {
+                    monthlyData.data[currentMonth].branches.aliaga[category] = [];
+                    monthlyData.data[currentMonth].branches.kemalpasa[category] = [];
+                });
+                
+                saveMonthlyData();
+            }
+            
+            updateMonthIndicator();
+        }
+        
+        function saveMonthlyData() {
+            localStorage.setItem('buyukkarci_monthly_data', JSON.stringify(monthlyData));
+        }
+        
+        function updateMonthIndicator() {
+            const monthNames = ['Ocak', 'Şubat', 'Mart', 'Nisan', 'Mayıs', 'Haziran', 
+                               'Temmuz', 'Ağustos', 'Eylül', 'Ekim', 'Kasım', 'Aralık'];
+            
+            const monthName = monthNames[monthlyData.month - 1];
+            document.getElementById('currentMonth').textContent = `${monthName} ${monthlyData.year}`;
+            
+            // Toplam ciro hesapla
+            const total = calculateTotalRevenue();
+            document.getElementById('monthTotal').textContent = formatCurrency(total);
+        }
+        
+        function calculateTotalRevenue() {
+            let total = 0;
+            const currentMonthData = monthlyData.data[monthlyData.month];
+            
+            if (currentMonthData) {
+                categories.forEach(category => {
+                    ['aliaga', 'kemalpasa'].forEach(branch => {
+                        const items = currentMonthData.branches[branch][category] || [];
+                        items.forEach(item => {
+                            total += item.revenue || 0;
+                        });
+                    });
+                });
+            }
+            
+            return total;
+        }
+        
+        function resetMonth() {
+            if (confirm('Bu ayın verilerini sıfırlamak istediğinize emin misiniz? Bu işlem geri alınamaz!')) {
+                const currentMonth = new Date().getMonth() + 1;
+                const currentYear = new Date().getFullYear();
+                
+                // Mevcut ayın verilerini geçmişe kaydet
+                saveToHistory();
+                
+                // Yeni ay verisi oluştur
+                monthlyData.month = currentMonth;
+                monthlyData.year = currentYear;
+                
+                if (!monthlyData.data[currentMonth]) {
+                    monthlyData.data[currentMonth] = {
+                        year: currentYear,
+                        branches: {
+                            aliaga: {},
+                            kemalpasa: {}
+                        }
+                    };
+                    
+                    categories.forEach(category => {
+                        monthlyData.data[currentMonth].branches.aliaga[category] = [];
+                        monthlyData.data[currentMonth].branches.kemalpasa[category] = [];
+                    });
+                } else {
+                    // Varolan veriyi temizle
+                    categories.forEach(category => {
+                        monthlyData.data[currentMonth].branches.aliaga[category] = [];
+                        monthlyData.data[currentMonth].branches.kemalpasa[category] = [];
+                    });
+                }
+                
+                saveMonthlyData();
+                updateMonthIndicator();
+                updateDashboard();
+                showToast('Ay Sıfırlandı', 'Ay başarıyla sıfırlandı!', 'success');
+            }
+        }
+        
+        function saveToHistory() {
+            const currentMonthData = monthlyData.data[monthlyData.month];
+            if (!currentMonthData) return;
+            
+            const history = JSON.parse(localStorage.getItem('buyukkarci_history') || '[]');
+            
+            // Bu ay zaten kayıtlı mı kontrol et
+            const existingIndex = history.findIndex(h => 
+                h.month === monthlyData.month && h.year === monthlyData.year
+            );
+            
+            const historyData = {
+                month: monthlyData.month,
+                year: monthlyData.year,
+                total: calculateTotalRevenue(),
+                categories: {},
+                branches: {
+                    aliaga: {},
+                    kemalpasa: {}
+                }
+            };
+            
+            // Kategori toplamlarını hesapla
+            categories.forEach(category => {
+                let categoryTotal = 0;
+                ['aliaga', 'kemalpasa'].forEach(branch => {
+                    const items = currentMonthData.branches[branch][category] || [];
+                    const branchTotal = items.reduce((sum, item) => sum + (item.revenue || 0), 0);
+                    historyData.branches[branch][category] = branchTotal;
+                    categoryTotal += branchTotal;
+                });
+                historyData.categories[category] = categoryTotal;
+            });
+            
+            if (existingIndex !== -1) {
+                history[existingIndex] = historyData;
+            } else {
+                history.push(historyData);
+            }
+            
+            localStorage.setItem('buyukkarci_history', JSON.stringify(history));
+        }
+        
+        // ================= DASHBOARD GÜNCELLEME =================
+        function updateDashboard() {
+            const currentMonthData = monthlyData.data[monthlyData.month];
+            
+            if (!currentMonthData) return;
+            
+            // Toplam ciro
+            const totalRevenue = calculateTotalRevenue();
+            document.getElementById('totalRevenue').textContent = formatCurrency(totalRevenue);
+            
+            // Şube istatistikleri
+            let aliagaTotal = 0;
+            let aliagaCount = 0;
+            let kemalpasaTotal = 0;
+            let kemalpasaCount = 0;
+            
+            categories.forEach(category => {
+                // Aliaga
+                const aliagaItems = currentMonthData.branches.aliaga[category] || [];
+                aliagaItems.forEach(item => {
+                    aliagaTotal += item.revenue || 0;
+                });
+                aliagaCount += aliagaItems.length;
+                
+                // Kemalpaşa
+                const kemalpasaItems = currentMonthData.branches.kemalpasa[category] || [];
+                kemalpasaItems.forEach(item => {
+                    kemalpasaTotal += item.revenue || 0;
+                });
+                kemalpasaCount += kemalpasaItems.length;
+            });
+            
+            document.getElementById('aliaga-count').textContent = aliagaCount;
+            document.getElementById('aliaga-total').textContent = formatCurrency(aliagaTotal);
+            
+            document.getElementById('kemalpasa-count').textContent = kemalpasaCount;
+            document.getElementById('kemalpasa-total').textContent = formatCurrency(kemalpasaTotal);
+            
+            // Kategori kartlarını oluştur
+            const categoriesGrid = document.getElementById('categoriesGrid');
+            let categoriesHTML = '';
+            
+            categories.forEach(category => {
+                let categoryTotal = 0;
+                let categoryCount = 0;
+                
+                ['aliaga', 'kemalpasa'].forEach(branch => {
+                    const items = currentMonthData.branches[branch][category] || [];
+                    items.forEach(item => {
+                        categoryTotal += item.revenue || 0;
+                    });
+                    categoryCount += items.length;
+                });
+                
+                const percentage = totalRevenue > 0 ? (categoryTotal / totalRevenue * 100).toFixed(1) : 0;
+                
+                categoriesHTML += `
+                    <div class="category-card ${category}" onclick="showCategoryPage('${category}')">
+                        <div class="category-header">
+                            <div class="category-icon">
+                                <i class="fas fa-${getCategoryIcon(category)}"></i>
+                            </div>
+                            <div>
+                                <div class="category-title">${categoryNames[category]}</div>
+                                <div class="category-percentage">Toplamın %${percentage}'i</div>
+                            </div>
+                        </div>
+                        <div class="category-revenue">${formatCurrency(categoryTotal)}</div>
+                        <div style="font-size: 0.875rem; color: var(--gray-600);">
+                            ${categoryCount} işlem
+                        </div>
+                    </div>
+                `;
+                
+                // Menüdeki sayıları güncelle
+                document.getElementById(`${category}-count`).textContent = categoryCount;
+            });
+            
+            categoriesGrid.innerHTML = categoriesHTML;
+        }
+        
+        function getCategoryIcon(category) {
+            const icons = {
+                'maintenance': 'car',
+                'engine': 'cog',
+                'transmission': 'exchange-alt',
+                'campaign': 'tag',
+                'additional': 'search-plus',
+                'other': 'tasks'
+            };
+            return icons[category] || 'circle';
+        }
+        
+        // ================= KATEGORİ SAYFASI OLUŞTURMA =================
+        function createCategoryPage(category) {
+            const mainContent = document.querySelector('.main-content');
+            
+            const pageHTML = `
+                <section class="category-page" id="category-${category}-page">
+                    <div class="page-header">
+                        <div>
+                            <h1 class="page-title">${categoryNames[category]}</h1>
+                            <p class="section-subtitle">${categoryNames[category]} cirosu takip sistemi</p>
+                        </div>
+                        ${currentUser.permissions.includes('all') || currentUser.permissions.includes('add') ? `
+                            <button class="btn btn-primary" onclick="addNewItem('${category}')">
+                                <i class="fas fa-plus"></i> Yeni Ekle
+                            </button>
+                        ` : ''}
+                    </div>
+                    
+                    <div class="stats-cards">
+                        <div class="stat-card">
+                            <div class="stat-label">Toplam Ciro</div>
+                            <div class="stat-value" id="${category}-total">0 TL</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-label">Günlük Ciro</div>
+                            <div class="stat-value" id="${category}-daily">0 TL</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-label">Toplam İşlem</div>
+                            <div class="stat-value" id="${category}-count">0</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-label">Ortalama</div>
+                            <div class="stat-value" id="${category}-avg">0 TL</div>
+                        </div>
+                    </div>
+                    
+                    ${currentUser.permissions.includes('all') || currentUser.permissions.includes('add') ? `
+                    <div class="form-section">
+                        <h3 class="form-title" id="${category}-form-title">Yeni ${categoryNames[category]} Ekle</h3>
+                        <form id="${category}-form" onsubmit="return saveCategoryItem('${category}', event)">
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label class="form-label">İş Emri No</label>
+                                    <input type="text" class="form-control" id="${category}-job-number" required>
+                                </div>
+                                ${getCategoryFormFields(category)}
+                                <div class="form-group">
+                                    <label class="form-label">Ciro (TL)</label>
+                                    <input type="number" step="0.01" class="form-control" id="${category}-revenue" required>
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">Danışman</label>
+                                    <input type="text" class="form-control" id="${category}-advisor" value="${currentUser.name}" readonly>
+                                </div>
+                            </div>
+                            ${getCategorySpecificFields(category)}
+                            <div class="form-group" style="margin-top: 1rem;">
+                                <button type="submit" class="btn btn-primary">
+                                    <i class="fas fa-save"></i> Kaydet
+                                </button>
+                                <button type="button" class="btn btn-secondary" onclick="clearForm('${category}')" style="margin-left: 0.5rem;">
+                                    <i class="fas fa-times"></i> Temizle
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                    ` : ''}
+                    
+                    <div class="form-section">
+                        <h3 class="form-title">${categoryNames[category]} Listesi</h3>
+                        <table class="data-table" id="${category}-table">
+                            <thead>
+                                <tr>
+                                    <th>Tarih</th>
+                                    <th>İş Emri</th>
+                                    ${getCategoryTableHeaders(category)}
+                                    <th>Ciro</th>
+                                    <th>Danışman</th>
+                                    <th>İşlemler</th>
+                                </tr>
+                            </thead>
+                            <tbody id="${category}-table-body">
+                                <!-- Veriler buraya gelecek -->
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+            `;
+            
+            mainContent.insertAdjacentHTML('beforeend', pageHTML);
+        }
+        
+        function getCategoryFormFields(category) {
+            const fields = {
+                'maintenance': '',
+                'engine': `
+                    <div class="form-group">
+                        <label class="form-label">Durum</label>
+                        <select class="form-control" id="${category}-status">
+                            <option value="pending">Devam Ediyor</option>
+                            <option value="completed">Tamamlandı</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Tahmini Ciro</label>
+                        <input type="number" step="0.01" class="form-control" id="${category}-estimated">
+                    </div>
+                `,
+                'transmission': `
+                    <div class="form-group">
+                        <label class="form-label">Durum</label>
+                        <select class="form-control" id="${category}-status">
+                            <option value="pending">Devam Ediyor</option>
+                            <option value="completed">Tamamlandı</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Tahmini Ciro</label>
+                        <input type="number" step="0.01" class="form-control" id="${category}-estimated">
+                    </div>
+                `,
+                'campaign': `
+                    <div class="form-group">
+                        <label class="form-label">Kampanya Adı</label>
+                        <input type="text" class="form-control" id="${category}-campaign-name">
+                    </div>
+                `,
+                'additional': `
+                    <div class="form-group">
+                        <label class="form-label">Ek Bulgu</label>
+                        <input type="text" class="form-control" id="${category}-finding">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Parça Tutarı</label>
+                        <input type="number" step="0.01" class="form-control" id="${category}-part-cost">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">İşçilik Tutarı</label>
+                        <input type="number" step="0.01" class="form-control" id="${category}-labor-cost">
+                    </div>
+                `,
+                'other': `
+                    <div class="form-group">
+                        <label class="form-label">Yapılan İş</label>
+                        <input type="text" class="form-control" id="${category}-work-desc">
+                    </div>
+                `
+            };
+            
+            return fields[category] || '';
+        }
+        
+        function getCategorySpecificFields(category) {
+            if (category === 'additional') {
+                return `
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label">Bulduğu Teknisyen</label>
+                            <input type="text" class="form-control" id="${category}-found-by">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Yapan Teknisyen</label>
+                            <input type="text" class="form-control" id="${category}-done-by">
+                        </div>
+                    </div>
+                `;
+            }
+            return '';
+        }
+        
+        function getCategoryTableHeaders(category) {
+            const headers = {
+                'maintenance': '',
+                'engine': '<th>Durum</th><th>Tahmini</th>',
+                'transmission': '<th>Durum</th><th>Tahmini</th>',
+                'campaign': '<th>Kampanya</th>',
+                'additional': '<th>Bulgu</th><th>Parça</th><th>İşçilik</th>',
+                'other': '<th>İş Açıklama</th>'
+            };
+            return headers[category] || '';
+        }
+        
+        function loadCategoryData(category) {
+            const currentMonthData = monthlyData.data[monthlyData.month];
+            if (!currentMonthData) return;
+            
+            const branch = currentUser.branch;
+            const items = currentMonthData.branches[branch][category] || [];
+            
+            // İstatistikleri hesapla
+            let total = 0;
+            let daily = 0;
+            let today = new Date().toISOString().split('T')[0];
+            
+            // Filtre değerlerini al
+            const startDate = document.getElementById('filterStartDate').value;
+            const endDate = document.getElementById('filterEndDate').value;
+            const advisor = document.getElementById('filterAdvisor').value;
+            
+            let filteredItems = items;
+            
+            if (startDate || endDate) {
+                filteredItems = items.filter(item => {
+                    const itemDate = item.date || '';
+                    if (startDate && itemDate < startDate) return false;
+                    if (endDate && itemDate > endDate) return false;
+                    return true;
+                });
+            }
+            
+            if (advisor) {
+                filteredItems = filteredItems.filter(item => item.advisor === advisor);
+            }
+            
+            filteredItems.forEach(item => {
+                total += item.revenue || 0;
+                if (item.date === today) {
+                    daily += item.revenue || 0;
+                }
+            });
+            
+            // İstatistikleri güncelle
+            document.getElementById(`${category}-total`).textContent = formatCurrency(total);
+            document.getElementById(`${category}-daily`).textContent = formatCurrency(daily);
+            document.getElementById(`${category}-count`).textContent = filteredItems.length;
+            document.getElementById(`${category}-avg`).textContent = formatCurrency(filteredItems.length > 0 ? total / filteredItems.length : 0);
+            
+            // Tabloyu doldur
+            const tableBody = document.getElementById(`${category}-table-body`);
+            let tableHTML = '';
+            
+            filteredItems.forEach((item, index) => {
+                tableHTML += `
+                    <tr>
+                        <td>${formatDate(item.date || '')}</td>
+                        <td><strong>${item.jobNumber || ''}</strong></td>
+                        ${getCategoryTableRow(category, item)}
+                        <td>${formatCurrency(item.revenue || 0)}</td>
+                        <td>${item.advisor || ''}</td>
+                        <td>
+                            <div class="action-buttons">
+                                ${currentUser.permissions.includes('all') || currentUser.permissions.includes('edit') ? `
+                                    <button class="btn btn-secondary btn-sm" onclick="editItem('${category}', ${index})">
+                                        <i class="fas fa-edit"></i>
+                                    </button>
+                                ` : ''}
+                                ${currentUser.permissions.includes('all') || currentUser.permissions.includes('delete') ? `
+                                    <button class="btn btn-danger btn-sm" onclick="deleteItem('${category}', ${index})">
+                                        <i class="fas fa-trash"></i>
+                                    </button>
+                                ` : ''}
+                            </div>
+                        </td>
+                    </tr>
+                `;
+            });
+            
+            tableBody.innerHTML = tableHTML || '<tr><td colspan="7" style="text-align: center; padding: 2rem;">Henüz kayıt bulunmuyor</td></tr>';
+            
+            // Ek Bulgu için özel içerik
+            if (category === 'additional') {
+                loadAdditionalContent(items);
+            }
+        }
+        
+        function getCategoryTableRow(category, item) {
+            const rows = {
+                'maintenance': '',
+                'engine': `
+                    <td>
+                        <span class="status-btn ${item.status || 'pending'}">
+                            ${item.status === 'completed' ? 'Tamamlandı' : 'Devam Ediyor'}
+                        </span>
+                    </td>
+                    <td>${formatCurrency(item.estimated || 0)}</td>
+                `,
+                'transmission': `
+                    <td>
+                        <span class="status-btn ${item.status || 'pending'}">
+                            ${item.status === 'completed' ? 'Tamamlandı' : 'Devam Ediyor'}
+                        </span>
+                    </td>
+                    <td>${formatCurrency(item.estimated || 0)}</td>
+                `,
+                'campaign': `<td>${item.campaignName || ''}</td>`,
+                'additional': `
+                    <td>${item.finding || ''}</td>
+                    <td>${formatCurrency(item.partCost || 0)}</td>
+                    <td>${formatCurrency(item.laborCost || 0)}</td>
+                `,
+                'other': `<td>${item.workDesc || ''}</td>`
+            };
+            
+            return rows[category] || '';
+        }
+        
+        // ================= EK BULGU ÖZEL İÇERİK =================
+        function loadAdditionalContent(items) {
+            const currentMonthData = monthlyData.data[monthlyData.month];
+            if (!currentMonthData) return;
+            
+            const branch = currentUser.branch;
+            const allItems = currentMonthData.branches[branch].additional || [];
+            
+            // Toplam istatistikler
+            let totalRevenue = 0;
+            let monthlyRevenue = 0;
+            const today = new Date().toISOString().split('T')[0];
+            let dailyRevenue = 0;
+            
+            allItems.forEach(item => {
+                totalRevenue += item.revenue || 0;
+                if (item.date && item.date.startsWith(today.substring(0, 7))) {
+                    monthlyRevenue += item.revenue || 0;
+                }
+                if (item.date === today) {
+                    dailyRevenue += item.revenue || 0;
+                }
+            });
+            
+            // Hedef hesaplamaları
+            const dailyTarget = targetSettings.daily;
+            const monthlyTarget = targetSettings.monthly;
+            const annualTarget = targetSettings.annual;
+            const workDays = targetSettings.workDays;
+            
+            const remainingMonthlyTarget = monthlyTarget - monthlyRevenue;
+            const remainingAnnualTarget = annualTarget - totalRevenue;
+            
+            // Günlük ortalama
+            const workDaysSoFar = Math.floor(allItems.length / 10) + 1; // Basit hesaplama
+            const dailyAverage = workDaysSoFar > 0 ? monthlyRevenue / workDaysSoFar : 0;
+            
+            // Yıl sonu tahmini
+            const remainingWorkDays = (workDays * 4 * 12) - workDaysSoFar;
+            const yearEndPrediction = totalRevenue + (dailyAverage * remainingWorkDays);
+            
+            // Hedef kartlarını oluştur
+            const pageContent = document.getElementById('category-additional-page');
+            
+            // Eğer hedef kartları yoksa oluştur
+            if (!document.getElementById('additional-target-cards')) {
+                const targetCardsHTML = `
+                    <div class="target-cards" id="additional-target-cards">
+                        <div class="target-card yearly">
+                            <div class="target-card-header">
+                                <div class="target-card-icon">
+                                    <i class="fas fa-bullseye"></i>
+                                </div>
+                                <div>
+                                    <div class="target-card-title">Yıllık Hedef</div>
+                                    <div class="card-subtitle">Tamamlanma: ${((totalRevenue / annualTarget) * 100).toFixed(1)}%</div>
+                                </div>
+                            </div>
+                            <div class="target-values">
+                                <div class="target-row">
+                                    <span class="target-label">Hedef:</span>
+                                    <span class="target-value target">${formatCurrency(annualTarget)}</span>
+                                </div>
+                                <div class="target-row">
+                                    <span class="target-label">Yapılan:</span>
+                                    <span class="target-value completed">${formatCurrency(totalRevenue)}</span>
+                                </div>
+                                <div class="target-row">
+                                    <span class="target-label">Kalan:</span>
+                                    <span class="target-value remaining">${formatCurrency(remainingAnnualTarget)}</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="target-card monthly">
+                            <div class="target-card-header">
+                                <div class="target-card-icon">
+                                    <i class="fas fa-calendar-week"></i>
+                                </div>
+                                <div>
+                                    <div class="target-card-title">Aylık Hedef</div>
+                                    <div class="card-subtitle">Tamamlanma: ${((monthlyRevenue / monthlyTarget) * 100).toFixed(1)}%</div>
+                                </div>
+                            </div>
+                            <div class="target-values">
+                                <div class="target-row">
+                                    <span class="target-label">Hedef:</span>
+                                    <span class="target-value target">${formatCurrency(monthlyTarget)}</span>
+                                </div>
+                                <div class="target-row">
+                                    <span class="target-label">Yapılan:</span>
+                                    <span class="target-value completed">${formatCurrency(monthlyRevenue)}</span>
+                                </div>
+                                <div class="target-row">
+                                    <span class="target-label">Kalan:</span>
+                                    <span class="target-value remaining">${formatCurrency(remainingMonthlyTarget)}</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="target-card daily">
+                            <div class="target-card-header">
+                                <div class="target-card-icon">
+                                    <i class="fas fa-sun"></i>
+                                </div>
+                                <div>
+                                    <div class="target-card-title">Günlük Hedef</div>
+                                    <div class="card-subtitle">Tamamlanma: ${((dailyRevenue / dailyTarget) * 100).toFixed(1)}%</div>
+                                </div>
+                            </div>
+                            <div class="target-values">
+                                <div class="target-row">
+                                    <span class="target-label">Hedef:</span>
+                                    <span class="target-value target">${formatCurrency(dailyTarget)}</span>
+                                </div>
+                                <div class="target-row">
+                                    <span class="target-label">Yapılan:</span>
+                                    <span class="target-value completed">${formatCurrency(dailyRevenue)}</span>
+                                </div>
+                                <div class="target-row">
+                                    <span class="target-label">Kalan:</span>
+                                    <span class="target-value remaining">${formatCurrency(dailyTarget - dailyRevenue)}</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="additional-stats">
+                        <div class="additional-stats-grid">
+                            <div class="stat-item">
+                                <div class="stat-item-value">${formatCurrency(dailyAverage)}</div>
+                                <div class="stat-item-label">Günlük Ortalama</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-item-value">${workDaysSoFar}</div>
+                                <div class="stat-item-label">Çalışılan Gün</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="year-prediction">
+                        <h3 style="color: white; text-align: center;">Yıl Sonu Tahmini</h3>
+                        <div class="prediction-value">${formatCurrency(yearEndPrediction)}</div>
+                        <div class="prediction-detail">
+                            Mevcut günlük ortalama (${formatCurrency(dailyAverage)}) ile devam ederseniz, 
+                            yıl sonunda ${formatCurrency(yearEndPrediction)} ciroyu hedefleyebilirsiniz.
+                        </div>
+                    </div>
+                `;
+                
+                // İstatistik kartlarını ekle
+                const statsCards = document.querySelector('#category-additional-page .stats-cards');
+                statsCards.insertAdjacentHTML('afterend', targetCardsHTML);
+            } else {
+                // Varolan kartları güncelle
+                document.querySelector('.yearly .card-subtitle').textContent = 
+                    `Tamamlanma: ${((totalRevenue / annualTarget) * 100).toFixed(1)}%`;
+                document.querySelector('.yearly .target-value.target').textContent = formatCurrency(annualTarget);
+                document.querySelector('.yearly .target-value.completed').textContent = formatCurrency(totalRevenue);
+                document.querySelector('.yearly .target-value.remaining').textContent = formatCurrency(remainingAnnualTarget);
+                
+                document.querySelector('.monthly .card-subtitle').textContent = 
+                    `Tamamlanma: ${((monthlyRevenue / monthlyTarget) * 100).toFixed(1)}%`;
+                document.querySelector('.monthly .target-value.target').textContent = formatCurrency(monthlyTarget);
+                document.querySelector('.monthly .target-value.completed').textContent = formatCurrency(monthlyRevenue);
+                document.querySelector('.monthly .target-value.remaining').textContent = formatCurrency(remainingMonthlyTarget);
+                
+                document.querySelector('.daily .card-subtitle').textContent = 
+                    `Tamamlanma: ${((dailyRevenue / dailyTarget) * 100).toFixed(1)}%`;
+                document.querySelector('.daily .target-value.target').textContent = formatCurrency(dailyTarget);
+                document.querySelector('.daily .target-value.completed').textContent = formatCurrency(dailyRevenue);
+                document.querySelector('.daily .target-value.remaining').textContent = formatCurrency(dailyTarget - dailyRevenue);
+                
+                document.querySelector('.stat-item-value').textContent = formatCurrency(dailyAverage);
+                document.querySelectorAll('.stat-item-value')[1].textContent = workDaysSoFar;
+                
+                document.querySelector('.prediction-value').textContent = formatCurrency(yearEndPrediction);
+                document.querySelector('.prediction-detail').innerHTML = `
+                    Mevcut günlük ortalama (${formatCurrency(dailyAverage)}) ile devam ederseniz, 
+                    yıl sonunda ${formatCurrency(yearEndPrediction)} ciroyu hedefleyebilirsiniz.
+                `;
+            }
+        }
+        
+        // ================= VERİ İŞLEMLERİ =================
+        function saveCategoryItem(category, e) {
+            e.preventDefault();
+            
+            // Yetki kontrolü
+            if (!currentUser.permissions.includes('all') && !currentUser.permissions.includes('add')) {
+                showToast('Erişim Engellendi', 'Ekleme yetkiniz yok.', 'error');
+                return false;
+            }
+            
+            const branch = currentUser.branch;
+            const currentMonthData = monthlyData.data[monthlyData.month];
+            
+            if (!currentMonthData) return false;
+            
+            const itemId = editingItemId || Date.now();
+            
+            const newItem = {
+                id: itemId,
+                date: new Date().toISOString().split('T')[0],
+                jobNumber: document.getElementById(`${category}-job-number`).value,
+                revenue: parseFloat(document.getElementById(`${category}-revenue`).value) || 0,
+                advisor: document.getElementById(`${category}-advisor`).value
+            };
+            
+            // Kategoriye özgü alanlar
+            if (category === 'engine' || category === 'transmission') {
+                newItem.status = document.getElementById(`${category}-status`).value;
+                newItem.estimated = parseFloat(document.getElementById(`${category}-estimated`).value) || 0;
+                
+                // Tamamlanan işlemde tahmini ciro yerine gerçek ciro kullan
+                if (newItem.status === 'completed') {
+                    newItem.estimated = 0;
+                }
+            }
+            
+            if (category === 'campaign') {
+                newItem.campaignName = document.getElementById(`${category}-campaign-name`).value;
+            }
+            
+            if (category === 'additional') {
+                newItem.finding = document.getElementById(`${category}-finding`).value;
+                newItem.partCost = parseFloat(document.getElementById(`${category}-part-cost`).value) || 0;
+                newItem.laborCost = parseFloat(document.getElementById(`${category}-labor-cost`).value) || 0;
+                newItem.foundBy = document.getElementById(`${category}-found-by`).value;
+                newItem.doneBy = document.getElementById(`${category}-done-by`).value;
+                // Ciro otomatik hesapla
+                newItem.revenue = newItem.partCost + newItem.laborCost;
+                document.getElementById(`${category}-revenue`).value = newItem.revenue;
+            }
+            
+            if (category === 'other') {
+                newItem.workDesc = document.getElementById(`${category}-work-desc`).value;
+            }
+            
+            // Düzenleme veya ekleme
+            const items = currentMonthData.branches[branch][category];
+            if (editingItemId) {
+                // Düzenleme
+                const index = items.findIndex(item => item.id === editingItemId);
+                if (index !== -1) {
+                    items[index] = newItem;
+                    showToast('Güncellendi', 'Kayıt başarıyla güncellendi.', 'success');
+                }
+                editingItemId = null;
+                document.getElementById(`${category}-form-title`).textContent = `Yeni ${categoryNames[category]} Ekle`;
+            } else {
+                // Yeni ekleme
+                items.push(newItem);
+                showToast('Eklendi', 'Kayıt başarıyla eklendi.', 'success');
+            }
+            
+            saveMonthlyData();
+            
+            // Formu temizle
+            clearForm(category);
+            
+            // Veriyi yenile
+            loadCategoryData(category);
+            updateDashboard();
+            
+            return false;
+        }
+        
+        function addNewItem(category) {
+            clearForm(category);
+            editingItemId = null;
+            document.getElementById(`${category}-form-title`).textContent = `Yeni ${categoryNames[category]} Ekle`;
+        }
+        
+        function editItem(category, index) {
+            // Yetki kontrolü
+            if (!currentUser.permissions.includes('all') && !currentUser.permissions.includes('edit')) {
+                showToast('Erişim Engellendi', 'Düzenleme yetkiniz yok.', 'error');
+                return;
+            }
+            
+            const branch = currentUser.branch;
+            const currentMonthData = monthlyData.data[monthlyData.month];
+            
+            if (!currentMonthData) return;
+            
+            const items = currentMonthData.branches[branch][category];
+            const item = items[index];
+            
+            if (!item) return;
+            
+            // Formu doldur
+            document.getElementById(`${category}-job-number`).value = item.jobNumber || '';
+            document.getElementById(`${category}-revenue`).value = item.revenue || '';
+            document.getElementById(`${category}-advisor`).value = item.advisor || currentUser.name;
+            
+            if (category === 'engine' || category === 'transmission') {
+                document.getElementById(`${category}-status`).value = item.status || 'pending';
+                document.getElementById(`${category}-estimated`).value = item.estimated || '';
+            }
+            
+            if (category === 'campaign') {
+                document.getElementById(`${category}-campaign-name`).value = item.campaignName || '';
+            }
+            
+            if (category === 'additional') {
+                document.getElementById(`${category}-finding`).value = item.finding || '';
+                document.getElementById(`${category}-part-cost`).value = item.partCost || '';
+                document.getElementById(`${category}-labor-cost`).value = item.laborCost || '';
+                document.getElementById(`${category}-found-by`).value = item.foundBy || '';
+                document.getElementById(`${category}-done-by`).value = item.doneBy || '';
+            }
+            
+            if (category === 'other') {
+                document.getElementById(`${category}-work-desc`).value = item.workDesc || '';
+            }
+            
+            editingItemId = item.id;
+            document.getElementById(`${category}-form-title`).textContent = `${categoryNames[category]} Düzenle`;
+            document.getElementById(`${category}-job-number`).focus();
+        }
+        
+        function deleteItem(category, index) {
+            // Yetki kontrolü
+            if (!currentUser.permissions.includes('all') && !currentUser.permissions.includes('delete')) {
+                showToast('Erişim Engellendi', 'Silme yetkiniz yok.', 'error');
+                return;
+            }
+            
+            if (confirm('Bu kaydı silmek istediğinize emin misiniz?')) {
+                const branch = currentUser.branch;
+                const currentMonthData = monthlyData.data[monthlyData.month];
+                
+                if (!currentMonthData) return;
+                
+                const items = currentMonthData.branches[branch][category];
+                items.splice(index, 1);
+                
+                saveMonthlyData();
+                loadCategoryData(category);
+                updateDashboard();
+                showToast('Silindi', 'Kayıt başarıyla silindi.', 'success');
+            }
+        }
+        
+        function clearForm(category) {
+            document.getElementById(`${category}-form`).reset();
+            document.getElementById(`${category}-advisor`).value = currentUser.name;
+            
+            // Ek Bulgu için ciro otomatik hesaplama
+            if (category === 'additional') {
+                document.getElementById('additional-part-cost').addEventListener('input', updateAdditionalRevenue);
+                document.getElementById('additional-labor-cost').addEventListener('input', updateAdditionalRevenue);
+            }
+        }
+        
+        function updateAdditionalRevenue() {
+            const partCost = parseFloat(document.getElementById('additional-part-cost').value) || 0;
+            const laborCost = parseFloat(document.getElementById('additional-labor-cost').value) || 0;
+            document.getElementById('additional-revenue').value = partCost + laborCost;
+        }
+        
+        // ================= FİLTRELEME =================
+        function loadAdvisors() {
+            const currentMonthData = monthlyData.data[monthlyData.month];
+            if (!currentMonthData) return;
+            
+            const branch = currentUser.branch;
+            const advisors = new Set();
+            
+            categories.forEach(category => {
+                const items = currentMonthData.branches[branch][category] || [];
+                items.forEach(item => {
+                    if (item.advisor) {
+                        advisors.add(item.advisor);
+                    }
+                });
+            });
+            
+            const select = document.getElementById('filterAdvisor');
+            select.innerHTML = '<option value="">Tümü</option>';
+            advisors.forEach(advisor => {
+                const option = document.createElement('option');
+                option.value = advisor;
+                option.textContent = advisor;
+                select.appendChild(option);
+            });
+        }
+        
+        function loadCategoryFilters(category) {
+            // Kategoriye özgü filtreler (örneğin teknisyenler)
+            if (category === 'additional') {
+                // Teknisyen filtreleri eklenebilir
+            }
+        }
+        
+        function applyFilters() {
+            if (currentCategory) {
+                loadCategoryData(currentCategory);
+            } else if (currentPage === 'dashboard') {
+                // Dashboard için filtreleme
+                updateDashboard();
+            }
+        }
+        
+        function clearFilters() {
+            document.getElementById('filterStartDate').value = '';
+            document.getElementById('filterEndDate').value = '';
+            document.getElementById('filterAdvisor').value = '';
+            applyFilters();
+        }
+        
+        // ================= AYARLAR =================
+        function loadSettings() {
+            document.getElementById('annual-target').value = targetSettings.annual;
+            document.getElementById('monthly-target').value = targetSettings.monthly;
+            document.getElementById('daily-target').value = targetSettings.daily;
+            document.getElementById('work-days').value = targetSettings.workDays;
+        }
+        
+        function saveSettings() {
+            if (currentUser.role !== 'admin') {
+                showToast('Erişim Engellendi', 'Ayarları değiştirme yetkiniz yok.', 'error');
+                return;
+            }
+            
+            targetSettings = {
+                annual: parseInt(document.getElementById('annual-target').value) || 18000000,
+                monthly: parseInt(document.getElementById('monthly-target').value) || 1500000,
+                daily: parseInt(document.getElementById('daily-target').value) || 100000,
+                workDays: parseInt(document.getElementById('work-days').value) || 6
+            };
+            
+            localStorage.setItem('buyukkarci_target_settings', JSON.stringify(targetSettings));
+            showToast('Ayarlar Kaydedildi', 'Hedef ayarları başarıyla güncellendi.', 'success');
+            
+            // Ek Bulgu sayfasını yenile
+            if (currentCategory === 'additional') {
+                loadCategoryData('additional');
+            }
+        }
+        
+        // ================= KULLANICI YÖNETİMİ =================
+        function showAddUserModal() {
+            if (currentUser.role !== 'admin') {
+                showToast('Erişim Engellendi', 'Bu işlemi sadece admin yapabilir.', 'error');
+                return;
+            }
+            
+            document.getElementById('addUserModal').style.display = 'flex';
+            document.getElementById('addUserForm').reset();
+            document.getElementById('new-username').disabled = false;
+        }
+        
+        function closeAddUserModal() {
+            document.getElementById('addUserModal').style.display = 'none';
+            editingItemId = null;
+        }
+        
+        function addNewUser() {
+            if (currentUser.role !== 'admin') {
+                showToast('Erişim Engellendi', 'Bu işlemi sadece admin yapabilir.', 'error');
+                return;
+            }
+            
+            const username = document.getElementById('new-username').value.trim();
+            const password = document.getElementById('new-password').value;
+            const fullname = document.getElementById('new-fullname').value.trim();
+            const email = document.getElementById('new-email').value.trim();
+            const role = document.getElementById('new-role').value;
+            const branch = document.getElementById('new-branch').value;
+            
+            // İzinleri topla
+            const permissions = [];
+            if (document.getElementById('perm-maintenance').checked) permissions.push('maintenance');
+            if (document.getElementById('perm-engine').checked) permissions.push('engine');
+            if (document.getElementById('perm-transmission').checked) permissions.push('transmission');
+            if (document.getElementById('perm-campaign').checked) permissions.push('campaign');
+            if (document.getElementById('perm-additional').checked) permissions.push('additional');
+            if (document.getElementById('perm-other').checked) permissions.push('other');
+            if (document.getElementById('perm-add').checked) permissions.push('add');
+            if (document.getElementById('perm-edit').checked) permissions.push('edit');
+            if (document.getElementById('perm-delete').checked) permissions.push('delete');
+            
+            // Kullanıcı adı kontrolü
+            const users = getUsersDatabase();
+            if (users[username]) {
+                showToast('Hata', 'Bu kullanıcı adı zaten kullanılıyor.', 'error');
+                return;
+            }
+            
+            // Yeni kullanıcı oluştur
+            users[username] = {
+                password: password,
+                name: fullname,
+                role: role,
+                branch: branch,
+                email: email,
+                permissions: permissions,
+                created: new Date().toISOString(),
+                status: 'active'
+            };
+            
+            // Kaydet
+            localStorage.setItem('buyukkarci_users_db', JSON.stringify(users));
+            
+            showToast('Başarılı', 'Yeni kullanıcı başarıyla eklendi.', 'success');
+            closeAddUserModal();
+            loadUsersTable();
+            updateUserCount();
+        }
+        
+        function loadUsersTable() {
+            const users = getUsersDatabase();
+            const tbody = document.getElementById('users-table-body');
+            
+            let html = '';
+            
+            Object.keys(users).forEach(username => {
+                const user = users[username];
+                
+                html += `
+                    <tr>
+                        <td><strong>${username}</strong> ${username === currentUser.username ? '(Siz)' : ''}</td>
+                        <td>${user.name}</td>
+                        <td>
+                            <span class="badge ${user.role === 'admin' ? 'badge-danger' : user.role === 'yetkili' ? 'badge-warning' : 'badge-info'}">
+                                ${user.role.toUpperCase()}
+                            </span>
+                        </td>
+                        <td>${user.branch === 'both' ? 'Her İkisi' : user.branch.toUpperCase()}</td>
+                        <td>
+                            <span class="badge ${user.status === 'active' ? 'badge-success' : 'badge-secondary'}">
+                                ${user.status === 'active' ? 'AKTİF' : 'PASİF'}
+                            </span>
+                        </td>
+                        <td>${formatDate(user.created)}</td>
+                        <td>
+                            <div class="action-buttons">
+                                ${username !== currentUser.username ? `
+                                    <button class="btn btn-secondary btn-sm" onclick="editUser('${username}')">
+                                        <i class="fas fa-edit"></i>
+                                    </button>
+                                    <button class="btn btn-danger btn-sm" onclick="deleteUser('${username}')">
+                                        <i class="fas fa-trash"></i>
+                                    </button>
+                                    ${user.status === 'active' ? 
+                                        `<button class="btn btn-warning btn-sm" onclick="toggleUserStatus('${username}', 'passive')">
+                                            <i class="fas fa-user-slash"></i>
+                                        </button>` :
+                                        `<button class="btn btn-success btn-sm" onclick="toggleUserStatus('${username}', 'active')">
+                                            <i class="fas fa-user-check"></i>
+                                        </button>`
+                                    }
+                                ` : '<span style="color: var(--gray-500); font-size: 0.8rem;">Kendi hesabınız</span>'}
+                            </div>
+                        </td>
+                    </tr>
+                `;
+            });
+            
+            tbody.innerHTML = html || `
+                <tr>
+                    <td colspan="7" style="text-align: center; padding: 2rem; color: var(--gray-500)">
+                        <i class="fas fa-users-slash" style="font-size: 2rem; margin-bottom: 1rem;"></i>
+                        <p>Henüz kullanıcı bulunmuyor</p>
+                    </td>
+                </tr>
+            `;
+        }
+        
+        function editUser(username) {
+            if (currentUser.role !== 'admin') {
+                showToast('Erişim Engellendi', 'Bu işlemi sadece admin yapabilir.', 'error');
+                return;
+            }
+            
+            const users = getUsersDatabase();
+            const user = users[username];
+            
+            if (!user) return;
+            
+            // Modalı doldur
+            document.getElementById('new-username').value = username;
+            document.getElementById('new-username').disabled = true;
+            document.getElementById('new-password').value = user.password;
+            document.getElementById('new-fullname').value = user.name;
+            document.getElementById('new-email').value = user.email || '';
+            document.getElementById('new-role').value = user.role;
+            document.getElementById('new-branch').value = user.branch;
+            
+            // İzinleri işaretle
+            document.getElementById('perm-maintenance').checked = user.permissions.includes('maintenance');
+            document.getElementById('perm-engine').checked = user.permissions.includes('engine');
+            document.getElementById('perm-transmission').checked = user.permissions.includes('transmission');
+            document.getElementById('perm-campaign').checked = user.permissions.includes('campaign');
+            document.getElementById('perm-additional').checked = user.permissions.includes('additional');
+            document.getElementById('perm-other').checked = user.permissions.includes('other');
+            document.getElementById('perm-add').checked = user.permissions.includes('add');
+            document.getElementById('perm-edit').checked = user.permissions.includes('edit');
+            document.getElementById('perm-delete').checked = user.permissions.includes('delete');
+            
+            // Modalı göster
+            showAddUserModal();
+            editingItemId = username;
+        }
+        
+        function deleteUser(username) {
+            if (currentUser.role !== 'admin') {
+                showToast('Erişim Engellendi', 'Bu işlemi sadece admin yapabilir.', 'error');
+                return;
+            }
+            
+            if (currentUser.username === username) {
+                showToast('Hata', 'Kendi hesabınızı silemezsiniz!', 'error');
+                return;
+            }
+            
+            if (confirm(`"${username}" kullanıcısını silmek istediğinize emin misiniz?`)) {
+                const users = getUsersDatabase();
+                delete users[username];
+                localStorage.setItem('buyukkarci_users_db', JSON.stringify(users));
+                
+                showToast('Başarılı', 'Kullanıcı başarıyla silindi.', 'success');
+                loadUsersTable();
+                updateUserCount();
+            }
+        }
+        
+        function toggleUserStatus(username, status) {
+            if (currentUser.role !== 'admin') {
+                showToast('Erişim Engellendi', 'Bu işlemi sadece admin yapabilir.', 'error');
+                return;
+            }
+            
+            const users = getUsersDatabase();
+            
+            if (users[username]) {
+                users[username].status = status;
+                localStorage.setItem('buyukkarci_users_db', JSON.stringify(users));
+                
+                showToast('Başarılı', `Kullanıcı ${status === 'active' ? 'aktif' : 'pasif'} yapıldı.`, 'success');
+                loadUsersTable();
+            }
+        }
+        
+        // ================= GEÇMİŞ DÖNEM =================
+        function loadHistoryData() {
+            const history = JSON.parse(localStorage.getItem('buyukkarci_history') || '[]');
+            const tbody = document.getElementById('history-table-body');
+            
+            let html = '';
+            
+            history.sort((a, b) => {
+                if (a.year !== b.year) return b.year - a.year;
+                return b.month - a.month;
+            }).forEach(item => {
+                const monthNames = ['Ocak', 'Şubat', 'Mart', 'Nisan', 'Mayıs', 'Haziran', 
+                                  'Temmuz', 'Ağustos', 'Eylül', 'Ekim', 'Kasım', 'Aralık'];
+                
+                html += `
+                    <tr>
+                        <td><strong>${monthNames[item.month - 1]} ${item.year}</strong></td>
+                        <td><strong>${formatCurrency(item.total)}</strong></td>
+                        <td>${formatCurrency(item.categories.maintenance || 0)}</td>
+                        <td>${formatCurrency(item.categories.engine || 0)}</td>
+                        <td>${formatCurrency(item.categories.transmission || 0)}</td>
+                        <td>${formatCurrency(item.categories.campaign || 0)}</td>
+                        <td>${formatCurrency(item.categories.additional || 0)}</td>
+                        <td>${formatCurrency(item.categories.other || 0)}</td>
+                        <td>
+                            <button class="btn btn-secondary btn-sm" onclick="viewHistoryDetail(${item.month}, ${item.year})">
+                                <i class="fas fa-eye"></i> Detay
+                            </button>
+                        </td>
+                    </tr>
+                `;
+            });
+            
+            tbody.innerHTML = html || `
+                <tr>
+                    <td colspan="9" style="text-align: center; padding: 2rem; color: var(--gray-500)">
+                        <i class="fas fa-history" style="font-size: 2rem; margin-bottom: 1rem;"></i>
+                        <p>Henüz geçmiş veri bulunmuyor</p>
+                    </td>
+                </tr>
+            `;
+        }
+        
+        function viewHistoryDetail(month, year) {
+            const history = JSON.parse(localStorage.getItem('buyukkarci_history') || '[]');
+            const item = history.find(h => h.month === month && h.year === year);
+            
+            if (!item) return;
+            
+            const monthNames = ['Ocak', 'Şubat', 'Mart', 'Nisan', 'Mayıs', 'Haziran', 
+                              'Temmuz', 'Ağustos', 'Eylül', 'Ekim', 'Kasım', 'Aralık'];
+            
+            let detailHTML = `
+                <h3>${monthNames[month - 1]} ${year} Detay Raporu</h3>
+                <p>Toplam Ciro: <strong>${formatCurrency(item.total)}</strong></p>
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Kategori</th>
+                            <th>Toplam Ciro</th>
+                            <th>Aliaga</th>
+                            <th>Kemalpaşa</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+            `;
+            
+            categories.forEach(category => {
+                detailHTML += `
+                    <tr>
+                        <td>${categoryNames[category]}</td>
+                        <td>${formatCurrency(item.categories[category] || 0)}</td>
+                        <td>${formatCurrency(item.branches.aliaga[category] || 0)}</td>
+                        <td>${formatCurrency(item.branches.kemalpasa[category] || 0)}</td>
+                    </tr>
+                `;
+            });
+            
+            detailHTML += `
+                    </tbody>
+                </table>
+                <div style="margin-top: 1rem;">
+                    <button class="btn btn-primary" onclick="window.print()">
+                        <i class="fas fa-print"></i> Yazdır
+                    </button>
+                </div>
+            `;
+            
+            // Modal göster
+            alert(detailHTML); // Basit gösterim, gerçek sistemde modal kullanılmalı
+        }
+        
+        // ================= YARDIMCI FONKSİYONLAR =================
+        function formatCurrency(amount) {
+            if (amount === 0) return '0,00 TL';
+            return new Intl.NumberFormat('tr-TR', { 
+                minimumFractionDigits: 2, 
+                maximumFractionDigits: 2 
+            }).format(amount) + ' TL';
+        }
+        
+        function formatDate(dateString) {
+            if (!dateString) return '';
+            const date = new Date(dateString);
+            return date.toLocaleDateString('tr-TR', { 
+                day: '2-digit', 
+                month: '2-digit', 
+                year: 'numeric' 
+            });
+        }
+        
+        function showToast(title, message, type = 'success') {
+            const toast = document.getElementById('toast');
+            const toastTitle = document.getElementById('toast-title');
+            const toastMessage = document.getElementById('toast-message');
+            const toastIcon = document.getElementById('toast-icon');
+            
+            toastTitle.textContent = title;
+            toastMessage.textContent = message;
+            
+            // Set icon based on type
+            toastIcon.className = `fas fa-${type === 'success' ? 'check-circle' : type === 'error' ? 'exclamation-circle' : 'info-circle'}`;
+            
+            // Set color
+            toast.className = `toast show ${type}`;
+            
+            // Auto hide
+            setTimeout(() => {
+                toast.classList.remove('show');
+            }, 4000);
+        }
+        
+        // ================= OTOMATİK HESAPLAMALAR =================
+        // Ek Bulgu için otomatik hesaplama
+        document.addEventListener('input', function(e) {
+            if (e.target.id === 'additional-part-cost' || e.target.id === 'additional-labor-cost') {
+                updateAdditionalRevenue();
+            }
+        });
+        
+        // Motor/Şanzıman durum değişikliği
+        function updateStatus(category, index, status) {
+            const branch = currentUser.branch;
+            const currentMonthData = monthlyData.data[monthlyData.month];
+            
+            if (!currentMonthData) return;
+            
+            const items = currentMonthData.branches[branch][category];
+            if (items[index]) {
+                items[index].status = status;
+                if (status === 'completed') {
+                    items[index].revenue = items[index].estimated || items[index].revenue;
+                    items[index].estimated = 0;
+                }
+                saveMonthlyData();
+                loadCategoryData(category);
+                updateDashboard();
+                showToast('Durum Güncellendi', 'İşlem durumu başarıyla güncellendi.', 'success');
+            }
+        }
+    </script>
+</body>
+</html>
